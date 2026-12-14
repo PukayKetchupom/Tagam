@@ -1,6 +1,5 @@
 package com.tagam.app.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
@@ -12,32 +11,49 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+    primary = GreenDarkPrimary,
+    onPrimary = GreenDarkOnPrimary,
+    primaryContainer = GreenDarkPrimaryContainer,
+    onPrimaryContainer = GreenDarkOnPrimaryContainer,
+    secondary = GreenDarkSecondary,
+    onSecondary = GreenDarkOnSecondary,
+    secondaryContainer = GreenDarkSecondaryContainer,
+    onSecondaryContainer = GreenDarkOnSecondaryContainer,
+    tertiary = GreenDarkTertiary,
+    onTertiary = GreenDarkOnTertiary,
+    background = GreenDarkBackground,
+    onBackground = GreenDarkOnBackground,
+    surface = GreenDarkBackground,
+    onSurface = GreenDarkOnBackground,
+    surfaceVariant = GreenDarkSurfaceVariant,
+    onSurfaceVariant = GreenDarkOnSurfaceVariant,
+    outline = GreenDarkOutline
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    primary = GreenLightPrimary,
+    onPrimary = GreenLightOnPrimary,
+    primaryContainer = GreenLightPrimaryContainer,
+    onPrimaryContainer = GreenLightOnPrimaryContainer,
+    secondary = GreenLightSecondary,
+    onSecondary = GreenLightOnSecondary,
+    secondaryContainer = GreenLightSecondaryContainer,
+    onSecondaryContainer = GreenLightOnSecondaryContainer,
+    tertiary = GreenLightTertiary,
+    onTertiary = GreenLightOnTertiary,
+    background = GreenLightBackground,
+    onBackground = GreenLightOnBackground,
+    surface = GreenLightBackground,
+    onSurface = GreenLightOnBackground,
+    surfaceVariant = GreenLightSurfaceVariant,
+    onSurfaceVariant = GreenLightOnSurfaceVariant,
+    outline = GreenLightOutline
 )
 
 @Composable
 fun TagamTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
