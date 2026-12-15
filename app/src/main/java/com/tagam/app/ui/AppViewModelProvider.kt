@@ -11,7 +11,10 @@ object AppViewModelProvider {
 
     val Factory = viewModelFactory {
         initializer {
-            CatalogViewModel(tagamApplication().container.foodRepository)
+            CatalogViewModel(
+                foodRepository = tagamApplication().container.foodRepository,
+                diaryRepository = tagamApplication().container.diaryRepository
+            )
         }
     }
 }

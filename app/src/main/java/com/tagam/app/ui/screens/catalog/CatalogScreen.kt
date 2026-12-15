@@ -1,5 +1,6 @@
 package com.tagam.app.ui.screens.catalog
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,6 +44,10 @@ fun CatalogScreen(
 ) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val foods by viewModel.foods.collectAsStateWithLifecycle()
+    val addEntry by viewModel.addEntry.collectAsStateWithLifecycle()
+
+    val context = LocalContext.current
+    val addedMessage = stringResource(R.string.diary_entry_added)
 
     Column(
         modifier = modifier
@@ -74,12 +80,33 @@ fun CatalogScreen(
             }
         )
         Spacer(modifier = Modifier.height(12.dp))
-        FoodList(foods = foods)
+        FoodList(
+            foods = foods,
+            onFoodClick = viewModel::onFoodClick
+        )
+    }
+
+    addEntry?.let { state ->
+        AddToDiaryDialog(
+            state = state,
+            onGramsChange = viewModel::onGramsChange,
+            onMealTypeChange = viewModel::onMealTypeChange,
+            onDateChange = viewModel::onDateChange,
+            onConfirm = {
+                if (viewModel.onConfirm()) {
+                    Toast.makeText(context, addedMessage, Toast.LENGTH_SHORT).show()
+                }
+            },
+            onDismiss = viewModel::onDismissDialog
+        )
     }
 }
 
 @Composable
-private fun FoodList(foods: List<Food>?) {
+private fun FoodList(
+    foods: List<Food>?,
+    onFoodClick: (Food) -> Unit
+) {
     when {
         foods == null -> Box(
             modifier = Modifier.fillMaxSize(),
@@ -104,15 +131,21 @@ private fun FoodList(foods: List<Food>?) {
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
             items(foods, key = { it.id }) { food ->
-                FoodCard(food = food)
+                FoodCard(food = food, onClick = { onFoodClick(food) })
             }
         }
     }
 }
 
 @Composable
-private fun FoodCard(food: Food) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+private fun FoodCard(
+    food: Food,
+    onClick: () -> Unit
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth()
+    ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = food.name,
