@@ -1,5 +1,5 @@
 package com.tagam.app.ui
-
+import com.tagam.app.ui.screens.catalog.CatalogScreen
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -51,7 +51,11 @@ fun TagamApp() {
             startDestination = Screen.Home.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            Screen.entries.forEach { screen ->
+            composable(Screen.Catalog.route) {
+                CatalogScreen()
+            }
+            // Остальные разделы пока заглушки
+            Screen.entries.filter { it != Screen.Catalog }.forEach { screen ->
                 composable(screen.route) {
                     PlaceholderScreen(title = stringResource(screen.titleRes))
                 }

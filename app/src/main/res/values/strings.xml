@@ -1,6 +1,14 @@
 <resources>
     <string name="app_name">Tagam</string>
 
+    <!-- Каталог -->
+    <string name="catalog_title">Каталог продуктов</string>
+    <string name="catalog_search_hint">Поиск по названию</string>
+    <string name="catalog_clear_search">Очистить поиск</string>
+    <string name="catalog_not_found">Ничего не найдено</string>
+    <string name="food_calories_per_100g">%1$s ккал на 100 г</string>
+    <string name="food_macros">Б %1$s · Ж %2$s · У %3$s</string>
+
     <!-- Названия вкладок нижнего меню) -->
     <string name="nav_home">Главная</string>
     <string name="nav_diary">Дневник</string>
