@@ -17,6 +17,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.tagam.app.ui.components.PlaceholderScreen
 import com.tagam.app.ui.navigation.Screen
+import com.tagam.app.ui.screens.diary.DiaryScreen
 
 @Composable
 fun TagamApp() {
@@ -54,8 +55,11 @@ fun TagamApp() {
             composable(Screen.Catalog.route) {
                 CatalogScreen()
             }
+            composable(Screen.Diary.route) {
+                DiaryScreen()
+            }
             // Остальные разделы пока заглушки
-            Screen.entries.filter { it != Screen.Catalog }.forEach { screen ->
+            Screen.entries.filter { it != Screen.Catalog && it != Screen.Diary }.forEach { screen ->
                 composable(screen.route) {
                     PlaceholderScreen(title = stringResource(screen.titleRes))
                 }
